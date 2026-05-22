@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ccsw — Claude Code session switcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">●</span>
+      <span class="name">ccsw</span>
+      <span class="sub">Claude Code session switcher</span>
+    </div>
+    <div class="actions">
+      <span class="hint-paste" title="Ctrl+V an image (WeChat clip, Win+Shift+S, etc.) anywhere on this page to save it + copy the path to clipboard">📎 paste here → path</span>
+      <button id="btn-daemon" title="Toggle background Ctrl+Shift+V hotkey daemon — when on, you can paste images directly in any cc terminal with Ctrl+Shift+V">⚪ daemon: ?</button>
+      <button id="btn-refresh" title="Rescan sessions">↻ refresh</button>
+      <button id="btn-setup" title="Pick which projects to show">⚙ projects</button>
+    </div>
+  </header>
+
+  <main id="root">
+    <div class="loading">loading…</div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <dialog id="setup-modal" class="modal">
+    <form method="dialog" id="setup-form">
+      <h2>Pick the projects you want to see</h2>
+      <p class="hint">Only checked projects will appear on the main page. You can change this any time.</p>
+      <div id="setup-list" class="setup-list"></div>
+      <div class="setup-actions">
+        <button type="button" id="setup-all">select all</button>
+        <button type="button" id="setup-none">clear</button>
+        <span class="spacer"></span>
+        <button type="button" id="setup-cancel">cancel</button>
+        <button type="submit" id="setup-save">save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

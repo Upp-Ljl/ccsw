@@ -1,0 +1,33 @@
+{
+  "name": "ccsw",
+  "version": "0.1.0",
+  "description": "Claude Code session switcher TUI for Windows — point-and-resume sessions, paste clipboard images as paths",
+  "type": "module",
+  "bin": {
+    "ccsw": "bin/ccsw.mjs"
+  },
+  "scripts": {
+    "start": "node bin/ccsw.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "clipboardy": "^4.0.0",
+    "htm": "^3.1.1",
+    "ink": "^5.0.1",
+    "react": "^18.3.1"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "os": [
+    "win32"
+  ],
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.2"
+  }
+}
